@@ -48,7 +48,7 @@
 	"author": "AK",
 	"license": "ISC",
 	"devDependencies": {
-		"@google/clasp": "^2.4.2",
+		"@google/clasp": "^3.4.1",
 		"@types/google-apps-script": "^1.0.58",
 		"dotenv": "^16.0.3",
 		"nodemon": "^2.0.21",
