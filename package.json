@@ -57,7 +57,7 @@
 		"npm-watch": "^0.11.0",
 		"oxlint": "^1.97.0",
 		"oxlint-tsgolint": "^7.0.2009",
-		"serve": "^14.2.0",
+		"serve": "^14.2.8",
 		"typescript": "^5.0.2"
 	}
 }
