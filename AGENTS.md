@@ -54,7 +54,7 @@ Mixpanel as events/users/groups. Published to the Google Workspace Marketplace.
 
 | Command | What |
 |---|---|
-| `npm run test-local` | Node, hermetic. Runs the LOCAL test block only. Fast, no creds, no clasp. |
+| `npm run test-local` | Node, hermetic. Runs the MEMORY.md cap check, then the LOCAL test block only. Fast, no creds, no clasp. |
 | `npm run push` | `clasp push --force` — upload local files to the Apps Script project (HEAD/sandbox). |
 | `npm run test-server` | `clasp run runTests` — runs the SERVER test block in GAS (see Testing). |
 | `npm run login` | `clasp login --creds creds.json` — re-auth clasp (token expires → `invalid_grant`). |
@@ -115,6 +115,21 @@ steps 3–4. This is all manual and maintainer-driven.
 
 - Feature branch → PR → **squash-merge** to `main`. PRs get reviewed.
 - Human authors all commits/PRs/comments (no AI attribution).
+
+## Memory
+
+**[MEMORY.md](MEMORY.md)** at the repo root is the running log of shipped work and decisions. Newest first. Read it
+before you change behavior that a past decision set, or when a task refers to earlier work. Add an entry when you
+ship: what shipped, what was decided, what broke and how it was fixed. Open `memory-archive/` only when a task needs
+history older than the live file.
+
+**MEMORY.md is capped at 5,000 words, and an entry is an index, not a record**: date, what shipped or was decided,
+and a link to the PR or plan carrying the real detail. When the file passes 5,000 words, sweep it: promote anything
+durable out of the entries about to leave, then move whole entries verbatim, oldest first, into
+`memory-archive/YYYY-MM.md`. Archived entries are never edited or rewritten.
+
+`scripts/check-memory-cap.mjs` enforces the cap. `npm run test-local` runs it first. There is no CI, so nothing runs
+it automatically: run `npm run test-local` before each commit. `.claspignore` keeps `scripts/` out of `clasp push`.
 
 ## Debugging production
 
